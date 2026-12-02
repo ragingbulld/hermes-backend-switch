@@ -195,7 +195,7 @@ def _to_remote(task_id: str, eff: str, name: str, spec: dict[str, Any]) -> dict[
     env = bridge.make_ssh_env(spec, remote_cwd, ENV_TIMEOUT)
     previous = bridge.put_env(eff, env)
     bridge.mark(env, name, remote_cwd, spec)
-    bridge.set_cwd(task_id, remote_cwd)
+    bridge.set_cwd(task_id, eff, remote_cwd)
     bridge.drop_file_cache(eff)
     if previous is not None and previous is not env:
         bridge.close_env(previous)

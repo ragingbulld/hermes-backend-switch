@@ -105,11 +105,18 @@ def ssh_spec_of(env: Any) -> dict[str, Any] | None:
 # ---------------------------------------------------------------- 会话 cwd
 
 
-def set_cwd(task_id: str, cwd: str) -> None:
-    """官方的 per-task 钩子，顺带把会话 cwd 记录写好。"""
-    from tools.terminal_tool import register_task_env_overrides
+def set_cwd(task_id: str, eff: str, cwd: str) -> None:
+    """切到远端后，把「这条会话现在在哪」写进每一个可能的键。
 
-    register_task_env_overrides(task_id, {"cwd": cwd})
+    只写 `task_id` 会漏掉会话级记录：`_session_cwd` 里还留着本地路径，
+    下一条命令会拿它去远端 `cd`，失败后落在 `/` 并给 fallback 提示。
+    与 `_to_local` 的清法对称 —— 那边清三种键，这里就写三种键。
+    """
+    from tools.terminal_tool import record_session_cwd, register_task_env_overrides
+
+    for key in cwd_keys(task_id, eff):
+        register_task_env_overrides(key, {"cwd": cwd})
+        record_session_cwd(key, cwd)
 
 
 def cwd_keys(task_id: str, eff: str) -> list[str]:
