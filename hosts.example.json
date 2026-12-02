@@ -1,0 +1,20 @@
+{
+  "hosts": {
+    "devbox": {
+      "host": "192.0.2.10",
+      "user": "you",
+      "port": 22,
+      "key": "",
+      "remote_cwd": "/home/you",
+      "note": "开发机（改成你自己的）"
+    },
+    "winbox": {
+      "host": "192.0.2.11",
+      "user": "you",
+      "port": 22,
+      "key": "~/.ssh/id_ed25519",
+      "remote_cwd": "/c/Users/you",
+      "note": "Windows + Git Bash，路径用 /c/... 形式"
+    }
+  }
+}

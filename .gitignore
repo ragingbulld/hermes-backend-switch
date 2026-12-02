@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.pyo
+
+# 真实机器清单：含内网地址和用户名，绝不入库
+hosts.json
+
+# 运行时审计
+*.jsonl
+logs/

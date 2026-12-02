@@ -1,0 +1,5 @@
+name: backend-switch
+version: 0.1.0
+description: "Session-scoped execution backend switch — move this conversation's terminal/file/code tools onto a specified remote machine, then back to local. New sessions always start local."
+author: ragingbulld
+requires_env: []
