@@ -1,0 +1,5 @@
+name: host-route
+version: 0.2.0
+description: "Per-call execution host routing — terminal / read_file / write_file / search_files / patch / execute_code take a required `host`: `local` is this server, any other name comes from hosts.json."
+author: ragingbulld
+requires_env: []

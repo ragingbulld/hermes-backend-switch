@@ -6,7 +6,8 @@
       "port": 22,
       "key": "",
       "remote_cwd": "/home/you",
-      "note": "开发机（改成你自己的）"
+      "note": "开发机（改成你自己的）",
+      "os": "linux"
     },
     "winbox": {
       "host": "192.0.2.11",
@@ -14,7 +15,8 @@
       "port": 22,
       "key": "~/.ssh/id_ed25519",
       "remote_cwd": "/c/Users/you",
-      "note": "Windows + Git Bash，路径用 /c/... 形式"
+      "note": "Windows + Git Bash，路径用 /c/... 形式",
+      "os": "windows"
     }
   }
 }
